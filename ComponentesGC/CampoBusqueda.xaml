@@ -1,0 +1,53 @@
+<UserControl x:Class="ComponentesGC.CampoBusqueda"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:ComponentesGC"
+             mc:Ignorable="d">
+
+    <Border Background="White" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="18" Padding="12,0,8,0">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                       Foreground="#6B7280" VerticalAlignment="Center" Margin="0,0,8,0"/>
+
+            <TextBox x:Name="CajaTexto" Grid.Column="1" BorderThickness="0" Background="Transparent"
+                     Height="36" VerticalContentAlignment="Center" FontSize="12"
+                     KeyDown="CajaTexto_KeyDown"/>
+
+            <TextBlock Grid.Column="1" Text="Buscar producto o categoría y pulsa Intro" IsHitTestVisible="False"
+                       FontSize="12" Foreground="#9CA3AF" VerticalAlignment="Center" Margin="2,0,0,0">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Text, ElementName=CajaTexto}" Value="">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <Button Grid.Column="2" Content="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                    Width="24" Height="24" Background="Transparent" BorderThickness="0"
+                    Foreground="#6B7280" Click="ClickLimpiar">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Text, ElementName=CajaTexto}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>
